@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E8590C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="نجوم الحروف">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>نجوم الحروف – اللغة العربية الصف الأول</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:#FFF6E5;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Naskh Arabic",Arial,sans-serif;color:#2b2b4b}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#app{max-width:640px;margin:0 auto;padding:14px 14px 30px;min-height:100vh}
+h1{margin:6px 0 2px;font-size:2rem;text-align:center;color:#D9480F}
+.sub{text-align:center;margin:0 0 14px;color:#6b5b4b;font-size:1rem}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{border:0;border-radius:22px;padding:14px 10px;color:#fff;cursor:pointer;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.18);font-family:inherit}
+.card:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.card .em{font-size:2.4rem;display:block}
+.card .tt{font-size:1.45rem;font-weight:800;display:block;margin:2px 0}
+.card .ls{font-size:1.25rem;letter-spacing:2px;display:block;opacity:.95;line-height:1.5}
+.card .st{display:block;margin-top:4px;font-size:1.1rem;min-height:1.4em}
+.card.big{grid-column:1/3;background:linear-gradient(135deg,#7048E8,#E64980)}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.btn{border:0;border-radius:16px;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15);font-size:1.5rem;padding:8px 14px;cursor:pointer;font-family:inherit}
+.btn:active{transform:translateY(2px)}
+.bar{flex:1;height:16px;background:#fff;border-radius:99px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.2)}
+.bar i{display:block;height:100%;width:0;background:#40C057;transition:width .3s}
+.sc{font-size:1.3rem;font-weight:800;min-width:56px;text-align:center}
+.q{background:#fff;border-radius:26px;padding:16px 12px 18px;box-shadow:0 5px 0 rgba(0,0,0,.1);text-align:center}
+.prompt{font-size:1.5rem;font-weight:800;margin:2px 0 8px;line-height:1.6}
+.say{font-size:1.8rem}
+.show{font-size:6rem;line-height:1.25;min-height:7.5rem;color:#D9480F;font-weight:700}
+.show.emo{font-size:6.5rem}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.opt{border:3px solid #FFD8A8;background:#FFF9F0;border-radius:20px;min-height:104px;font-family:inherit;color:#2b2b4b;cursor:pointer;padding:6px 2px;box-shadow:0 4px 0 #FFD8A8;display:flex;align-items:center;justify-content:center;transition:transform .1s}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 #FFD8A8}
+.opt.ar{font-size:3.6rem;font-weight:700}
+.opt.emo{font-size:4.2rem}
+.opt.word{font-size:2.4rem;font-weight:700}
+.opt.bad{background:#FFE3E3;border-color:#FA5252;box-shadow:none;opacity:.55;animation:shake .4s}
+.opt.good{background:#D3F9D8;border-color:#40C057;box-shadow:0 4px 0 #40C057;animation:pop .5s}
+.opt.glow{animation:glow .8s infinite alternate}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes pop{50%{transform:scale(1.12)}}
+@keyframes glow{from{box-shadow:0 0 0 0 #FFD43B,0 4px 0 #FCC419;border-color:#FCC419}to{box-shadow:0 0 22px 8px #FFD43B,0 4px 0 #FCC419;border-color:#F59F00}}
+.praise{height:2.4rem;font-size:1.7rem;font-weight:800;color:#2F9E44;margin-top:8px}
+.end{text-align:center;background:#fff;border-radius:26px;padding:26px 14px;box-shadow:0 5px 0 rgba(0,0,0,.1)}
+.end .stars{font-size:3.6rem;letter-spacing:6px}
+.end h2{font-size:2rem;margin:6px 0}
+.end .row{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.end .btn{font-size:1.3rem}
+.conf{position:fixed;top:-40px;font-size:2rem;pointer-events:none;z-index:50;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+.toast{position:fixed;left:10px;right:10px;bottom:12px;background:#212529;color:#fff;padding:12px 14px;border-radius:14px;z-index:60;font-size:.95rem;line-height:1.6}
+.toast button{margin-inline-start:8px;border:0;border-radius:10px;padding:4px 14px;font-size:1rem}
+.tiny{text-align:center;color:#8a7a6a;font-size:.85rem;margin-top:16px}
+@media (max-width:720px){
+  #app{padding:10px 10px 24px}
+  h1{font-size:1.6rem}
+  .show{font-size:5rem;min-height:6.2rem}.show.emo{font-size:5.4rem}
+  .prompt{font-size:1.25rem}
+  .opts{gap:8px}.opt{min-height:92px}
+  .opt.ar{font-size:3.1rem}.opt.emo{font-size:3.6rem}.opt.word{font-size:2rem}
+  .card .tt{font-size:1.25rem}.card .ls{font-size:1.05rem;letter-spacing:1px}
+}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-user-select:none;user-select:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ---------- data: the 28 letters of Term 1, in the book's four units ----------
+var NAMES={'أ':'ألف','ب':'باء','ت':'تاء','ث':'ثاء','ج':'جيم','ح':'حاء','خ':'خاء','د':'دال','ذ':'ذال','ر':'راء','ز':'زاي','س':'سين','ش':'شين','ص':'صاد','ض':'ضاد','ط':'طاء','ظ':'ظاء','ع':'عين','غ':'غين','ف':'فاء','ق':'قاف','ك':'كاف','ل':'لام','م':'ميم','ن':'نون','ه':'هاء','و':'واو','ي':'ياء'};
+var WORDS={
+'أ':[['أسد','🦁'],['أرنب','🐰'],['أذن','👂'],['أم','👩'],['إشارة','🚦']],
+'ب':[['بطة','🦆'],['بقرة','🐄'],['بيت','🏠'],['بطيخ','🍉'],['ببغاء','🦜'],['باب','🚪'],['بالون','🎈']],
+'م':[['موز','🍌'],['مفتاح','🔑'],['مقص','✂️'],['ملعقة','🥄'],['مطر','🌧️'],['ميزان','⚖️']],
+'ح':[['حصان','🐴'],['حوت','🐋'],['حقيبة','👜'],['حلزون','🐌'],['حذاء','👟']],
+'ج':[['جمل','🐪'],['جزر','🥕'],['جرس','🔔'],['جبل','⛰️'],['جورب','🧦']],
+'د':[['دب','🐻'],['دجاجة','🐔'],['دراجة','🚲'],['دودة','🐛']],
+'خ':[['خروف','🐑'],['خيار','🥒'],['خبز','🍞'],['خيمة','⛺'],['خاتم','💍']],
+'ت':[['تفاح','🍎'],['تاج','👑'],['تلفاز','📺'],['تمساح','🐊'],['تلفون','📞']],
+'ل':[['ليمون','🍋'],['لبن','🥛'],['لعبة','🧸'],['لسان','👅']],
+'س':[['سمكة','🐟'],['سلحفاة','🐢'],['ساعة','⏰'],['سيارة','🚗'],['سرير','🛏️'],['سفينة','🚢']],
+'ن':[['نحلة','🐝'],['نمر','🐅'],['نجمة','⭐'],['نظارة','👓'],['نخلة','🌴'],['نار','🔥']],
+'ر':[['رسام','🎨'],['راديو','📻'],['رمل','🏖️'],['رغيف','🥖'],['روبوت','🤖']],
+'ف':[['فيل','🐘'],['فراشة','🦋'],['فأر','🐭'],['فراولة','🍓'],['فستان','👗'],['فطيرة','🥧']],
+'ك':[['كلب','🐕'],['كتاب','📖'],['كرة','⚽'],['كرسي','🪑'],['كعكة','🎂'],['كمبيوتر','💻']],
+'ق':[['قلم','✏️'],['قطة','🐈'],['قمر','🌕'],['قرد','🐒'],['قلب','❤️'],['قطار','🚆']],
+'ي':[['يد','✋'],['يمامة','🕊️'],['يقطين','🎃']],
+'ع':[['عين','👁️'],['عنب','🍇'],['عصفور','🐦'],['عسل','🍯'],['علم','🚩'],['عقرب','🦂']],
+'ش':[['شمس','☀️'],['شجرة','🌳'],['شمعة','🕯️'],['شاحنة','🚚'],['شوكة','🍴']],
+'و':[['وردة','🌹'],['ورقة','🍃'],['ولد','👦'],['وجه','😀']],
+'ه':[['هدية','🎁'],['هاتف','📱'],['هلال','🌙'],['هليكوبتر','🚁']],
+'ذ':[['ذرة','🌽'],['ذئب','🐺'],['ذراع','💪']],
+'ظ':[['ظرف','✉️'],['ظفر','💅'],['ظبي','🦌']],
+'ز':[['زرافة','🦒'],['زهرة','🌸'],['زر','🔘']],
+'ط':[['طائرة','✈️'],['طبل','🥁'],['طماطم','🍅'],['طاووس','🦚'],['طفل','🧒']],
+'ص':[['صقر','🦅'],['صابون','🧼'],['صاروخ','🚀'],['صندوق','📦'],['صورة','🖼️']],
+'ض':[['ضفدع','🐸'],['ضوء','💡'],['ضرس','🦷'],['ضباب','🌫️']],
+'ث':[['ثعلب','🦊'],['ثعبان','🐍'],['ثلج','❄️'],['ثور','🐂']],
+'غ':[['غيمة','☁️'],['غابة','🌲'],['غواص','🤿']]
+};
+var UNITS=[
+ {id:1,title:'أسرتي',em:'👨‍👩‍👧‍👦',color:'#E8590C',letters:['أ','ب','م','ح','ج','د','خ','ت']},
+ {id:2,title:'حيواناتي',em:'🦁',color:'#2F9E44',letters:['ل','س','ن','ر','ف','ك','ق']},
+ {id:3,title:'أجزاء جسمي',em:'🖐️',color:'#1C7ED6',letters:['ي','ع','ش','و','ه','ذ','ظ']},
+ {id:4,title:'مدرستي',em:'🏫',color:'#AE3EC9',letters:['ز','ط','ص','ض','ث','غ']}
+];
+var ALL=[];UNITS.forEach(function(u){ALL=ALL.concat(u.letters)});
+var CONF=['بتثنيئ','جحخ','دذ','رز','صض','طظ','عغ','فق','سش','أإ'];
+var HARAKAT=[{n:'الفتحة',m:'َ'},{n:'الضمة',m:'ُ'},{n:'الكسرة',m:'ِ'},{n:'السكون',m:'ْ'}];
+var NOJOIN='أدذرزو';
+var ZWJ='‍';
+var PRAISE=['أحسنت!','ممتاز!','رائع!','برافو!','عمل جميل!'];
+
+// ---------- helpers ----------
+function nrm(s){return s.replace(/[ً-ْ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي')}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function confusable(a,b){if(a===b)return true;return CONF.some(function(g){return g.indexOf(a)>-1&&g.indexOf(b)>-1})}
+function otherLetters(pool,target,n){
+  var ok=shuffle(pool.filter(function(l){return !confusable(l,target)}));
+  if(ok.length<n){ok=ok.concat(shuffle(pool.filter(function(l){return l!==target&&ok.indexOf(l)<0})))}
+  return ok.slice(0,n)}
+function contains(word,letter){
+  var w=nrm(word),k=nrm(letter);
+  if(w.indexOf(k)>-1)return true;
+  if((letter==='ت'||letter==='ه')&&w.indexOf('ة')>-1)return true;
+  return false}
+function forms(ch){
+  if(NOJOIN.indexOf(ch)>-1)return [ZWJ+ch,ch];
+  return [ch+ZWJ,ZWJ+ch+ZWJ,ZWJ+ch]}
+
+// ---------- question builders ----------
+// each returns {prompt, say, show, showCls, opts:[{t,cls,ok,say}]}
+function qPicToLetter(pool,L){
+  var w=pick(WORDS[L]);
+  var o=[{t:L,cls:'ar',ok:true}].concat(otherLetters(pool,L,2).map(function(x){return {t:x,cls:'ar',ok:false}}));
+  return {prompt:'بأيِّ حرفٍ تبدأ هذه الكلمة؟',say:'بأي حرف تبدأ '+w[0]+'؟',show:w[1],showCls:'emo',showSay:w[0],opts:shuffle(o)}}
+function qLetterToPic(pool,L){
+  var w=pick(WORDS[L]),used={};used[w[1]]=1;
+  var o=[{t:w[1],cls:'emo',ok:true,say:w[0]}];
+  otherLetters(pool,L,6).forEach(function(x){if(o.length>=3)return;var ww=pick(WORDS[x]);if(!used[ww[1]]){used[ww[1]]=1;o.push({t:ww[1],cls:'emo',ok:false,say:ww[0]})}});
+  return {prompt:'أين الصورةُ التي تبدأ بحرف',say:'أين الصورة التي تبدأ بحرف '+NAMES[L]+'؟',show:L,showSay:NAMES[L],opts:shuffle(o)}}
+function qLetterToWord(pool,L){
+  var w=pick(WORDS[L]);
+  var cand=[];
+  ALL.forEach(function(x){if(x===L)return;WORDS[x].forEach(function(ww){if(!contains(ww[0],L))cand.push({w:ww[0],p:pool.indexOf(x)>-1})})});
+  cand=shuffle(cand);cand.sort(function(a,b){return (b.p?1:0)-(a.p?1:0)});
+  var o=[{t:w[0],cls:'word',ok:true}],seen={};seen[w[0]]=1;
+  cand.slice(0,12).forEach(function(c){if(o.length<3&&!seen[c.w]){seen[c.w]=1;o.push({t:c.w,cls:'word',ok:false})}});
+  return {prompt:'أيُّ كلمةٍ تبدأ بحرف',say:'أي كلمة تبدأ بحرف '+NAMES[L]+'؟',show:L,showSay:NAMES[L],opts:shuffle(o)}}
+function qForm(pool,L){
+  var fs=forms(L),f=pick(fs);
+  var o=[{t:f,cls:'ar',ok:true}],seen={};seen[f]=1;
+  otherLetters(pool,L,4).forEach(function(x){if(o.length>=3)return;var g=pick(forms(x));if(!seen[g]){seen[g]=1;o.push({t:g,cls:'ar',ok:false})}});
+  return {prompt:'أين نجد هذا الحرف؟',say:'أين نجد حرف '+NAMES[L]+'؟',show:L,showSay:NAMES[L],opts:shuffle(o)}}
+function qHaraka(pool,L){
+  var h=pick(HARAKAT),hs=[h];
+  shuffle(HARAKAT).forEach(function(x){if(hs.length<3&&x!==h)hs.push(x)});
+  var o=hs.map(function(x){return {t:L+x.m,cls:'ar',ok:x===h}});
+  return {prompt:'أين '+h.n+'؟',say:'أين '+h.n+'؟',show:L,showSay:NAMES[L],opts:shuffle(o)}}
+var BUILD=[qPicToLetter,qLetterToPic,qLetterToWord,qForm,qHaraka,qPicToLetter,qLetterToPic,qLetterToWord];
+
+function makeRound(pool){
+  var letters=shuffle(pool),types=shuffle(BUILD),qs=[],i=0;
+  // first type in the round is always a picture question (gentle start)
+  types[0]=qPicToLetter;
+  while(qs.length<8){
+    var L=letters[i%letters.length];i++;
+    var q=types[qs.length](pool,L);
+    q.L=L;qs.push(q)}
+  return qs}
+
+// ---------- speech (Arabic voice, with Android fixes) ----------
+var TTS={voice:null,warned:false,last:null};
+function pickVoice(){var s=window.speechSynthesis;if(!s)return;var vs=s.getVoices()||[],ar=vs.filter(function(v){return /^ar([-_]|$)/i.test(v.lang)});
+  TTS.voice=ar.filter(function(v){return /ar[-_]SA/i.test(v.lang)&&v.localService})[0]||ar.filter(function(v){return /ar[-_]SA/i.test(v.lang)})[0]||ar.filter(function(v){return /ar[-_]EG/i.test(v.lang)})[0]||ar[0]||null}
+if(window.speechSynthesis){pickVoice();window.speechSynthesis.onvoiceschanged=pickVoice}
+function soundHelp(){if(TTS.warned)return;TTS.warned=true;var d=document.createElement('div');d.className='toast';
+  d.innerHTML='<b>لا يوجد صوت؟</b> ارفع صوت الوسائط. على أندرويد: الإعدادات ← تحويل النص إلى كلام ← <b>Speech Services by Google</b> ثم ثبّت اللغة العربية. <button>حسنًا</button>';
+  d.querySelector('button').onclick=function(){d.remove()};document.body.appendChild(d)}
+function speak(t){try{var s=window.speechSynthesis;if(!t)return;if(!s){soundHelp();return}if(!TTS.voice)pickVoice();
+  if(!TTS.voice&&s.getVoices().length){soundHelp();}
+  var u=new SpeechSynthesisUtterance(t);u.lang=TTS.voice?TTS.voice.lang:'ar-SA';if(TTS.voice)u.voice=TTS.voice;u.rate=.8;u.pitch=1.1;
+  u.onerror=function(e){if(e&&e.error!=='interrupted'&&e.error!=='canceled')soundHelp()};TTS.last=u;
+  if(s.speaking||s.pending){s.cancel();setTimeout(function(){s.resume();s.speak(u)},120)}else{s.resume();s.speak(u)}}catch(e){soundHelp()}}
+var AC=null;function tone(fs,d){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime;fs.forEach(function(f,i){var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*d);g.gain.exponentialRampToValueAtTime(.15,t+i*d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+(i+1)*d);o.connect(g);g.connect(AC.destination);o.start(t+i*d);o.stop(t+(i+1)*d+.05)})}catch(e){}}
+function confetti(n){var e=['⭐','🎉','✨','🌟','🎈'];for(var i=0;i<n;i++){var d=document.createElement('div');d.className='conf';d.textContent=pick(e);d.style.left=Math.random()*95+'%';d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);setTimeout(function(x){x.remove()},3200,d)}}
+
+// ---------- progress ----------
+function getBest(k){try{return +localStorage.getItem('arstars_'+k)||0}catch(e){return 0}}
+function setBest(k,v){try{if(v>getBest(k))localStorage.setItem('arstars_'+k,v)}catch(e){}}
+function starStr(n){return n?'⭐'.repeat(n):''}
+
+// ---------- screens ----------
+var app=document.getElementById('app');
+function home(){
+  var h='<h1>⭐ نجوم الحروف ⭐</h1><p class="sub">اللغة العربية – الصف الأول الابتدائي – الفصل الأول</p><div class="cards">';
+  UNITS.forEach(function(u){
+    h+='<button class="card" style="background:'+u.color+'" data-u="'+u.id+'"><span class="em">'+u.em+'</span><span class="tt">'+u.title+'</span><span class="ls">'+u.letters.join(' ')+'</span><span class="st">'+(starStr(getBest(u.id))||'☆☆☆')+'</span></button>'});
+  h+='<button class="card big" data-u="0"><span class="em">🏆</span><span class="tt">المراجعة الكبرى</span><span class="ls">كل الحروف معًا</span><span class="st">'+(starStr(getBest(0))||'☆☆☆')+'</span></button></div>';
+  h+='<p class="tiny">اضغط 🔊 لتسمع السؤال. شغّل صوت الجهاز.</p>';
+  app.innerHTML=h;
+  Array.prototype.forEach.call(app.querySelectorAll('.card'),function(b){b.onclick=function(){play(+b.getAttribute('data-u'))}})}
+
+var G=null;
+function play(uid){
+  var pool=uid?UNITS[uid-1].letters:ALL;
+  G={uid:uid,pool:pool,qs:makeRound(pool),i:0,score:0,miss:0,done:false};
+  speak('');show()}
+function show(){
+  var q=G.qs[G.i];G.miss=0;G.done=false;
+  var h='<div class="top"><button class="btn" id="home">🏠</button><div class="bar"><i style="width:'+(G.i/8*100)+'%"></i></div><div class="sc">⭐ '+G.score+'</div></div>';
+  h+='<div class="q"><div class="prompt"><button class="btn say" id="snd">🔊</button> '+q.prompt+'</div>';
+  h+='<div class="show'+(q.showCls?' '+q.showCls:'')+'" id="showbox">'+q.show+'</div><div class="opts">';
+  q.opts.forEach(function(o,k){h+='<button class="opt '+o.cls+'" data-k="'+k+'">'+o.t+'</button>'});
+  h+='</div><div class="praise" id="pr"></div></div>';
+  app.innerHTML=h;
+  document.getElementById('home').onclick=function(){speak('');home()};
+  document.getElementById('snd').onclick=function(){speak(q.say)};
+  document.getElementById('showbox').onclick=function(){speak(q.showSay||q.say)};
+  Array.prototype.forEach.call(app.querySelectorAll('.opt'),function(b){b.onclick=function(){choose(+b.getAttribute('data-k'),b)}});
+  setTimeout(function(){speak(q.say)},250)}
+function choose(k,btn){
+  if(G.done)return;var q=G.qs[G.i],o=q.opts[k];
+  if(o.say)speak(o.say);
+  if(o.ok){
+    G.done=true;btn.classList.add('good');tone([660,880],.12);
+    if(G.miss===0)G.score++;
+    var p=pick(PRAISE);document.getElementById('pr').textContent=p;
+    setTimeout(function(){speak(p)},o.say?900:50);
+    confetti(10);
+    setTimeout(function(){G.i++;if(G.i>=8)finish();else show()},1700)}
+  else{
+    G.miss++;btn.classList.add('bad');btn.disabled=true;tone([300,230],.13);
+    if(G.miss>=2){var opts=app.querySelectorAll('.opt');q.opts.forEach(function(x,i){if(x.ok)opts[i].classList.add('glow')})}}}
+function finish(){
+  var s=G.score,stars=s>=7?3:s>=5?2:1;setBest(G.uid,stars);
+  var msg=stars===3?'مذهل! أنت نجم!':stars===2?'أحسنت! استمر!':'محاولة جميلة! جرّب مرة أخرى!';
+  app.innerHTML='<div class="end"><div class="stars">'+starStr(stars)+'</div><h2>'+msg+'</h2><p style="font-size:1.4rem">'+s+' من 8 بدون أخطاء</p><div class="row"><button class="btn" id="again">🔁 العب مرة أخرى</button><button class="btn" id="hm">🏠 الرئيسية</button></div></div>';
+  document.getElementById('again').onclick=function(){play(G.uid)};
+  document.getElementById('hm').onclick=home;
+  tone([523,659,784,1047],.15);confetti(40);setTimeout(function(){speak(msg)},500)}
+window.__game={UNITS:UNITS,ALL:ALL,WORDS:WORDS,NAMES:NAMES,makeRound:makeRound,nrm:nrm,contains:contains};
+home();
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0&&document.querySelector('link[rel=manifest]')){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js')})}
+</script>
+</body>
+</html>
